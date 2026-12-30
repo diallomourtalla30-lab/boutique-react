@@ -1,32 +1,19 @@
-# React + TypeScript + Vite
+# boutique-react
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+La mini-boutique de l'atelier 1 (catalogue, recherche, filtre par catégorie, panier), refaite avec React et TypeScript.
 
-Currently, two official plugins are available:
+## Lancer le projet
+npm install
+npm run dev
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Comparaison avec l'atelier 1
 
-## React Compiler
+### 1. Combien de fois écriviez-vous afficherPanier() ou afficherCatalogue() ?
+Dans l'atelier 1, j'appelais la fonction d'affichage à chaque changement : XX fois. Dans l'atelier 2, jamais : React réaffiche tout seul les composants quand l'état change.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 2. Quels fichiers sont identiques dans les deux ateliers ?
+types.ts, catalogue.ts, outils.ts et panier.ts. Ils contiennent seulement des données et des calculs en TypeScript, sans document ni createElement, donc ils marchent avec React sans aucune modification.
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+### 3. Un avantage de React et une difficulté
+Avantage : l'écran suit automatiquement l'état. Je décris à quoi la page doit ressembler selon les données, et je n'ai plus à mettre à jour chaque morceau à la main. Le code est aussi plus lisible, découpé en petits composants (Entete, CarteProduit, Catalogue, Panier, BarreFiltres).
+Difficulté : faire passer les fonctions de App jusqu'au bouton, à travers les composants intermédiaires (App, Catalogue, CarteProduit), avec les types des props à écrire à chaque niveau.
